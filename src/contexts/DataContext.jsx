@@ -1,4 +1,15 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import {
+  collection,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  query,
+  getDocs
+} from 'firebase/firestore';
+import { db } from '../firebase';
 
 const DataContext = createContext();
 
@@ -12,7 +23,6 @@ export const useData = () => {
 
 const initialUsers = [
   {
-    id: 1,
     name: 'Jean Dupont',
     email: 'jean.dupont@example.com',
     company: 'TechCorp',
@@ -27,7 +37,6 @@ const initialUsers = [
     attachments: []
   },
   {
-    id: 2,
     name: 'Marie Martin',
     email: 'marie.martin@startup.fr',
     company: 'StartupInnovante',
@@ -41,7 +50,6 @@ const initialUsers = [
     attachments: []
   },
   {
-    id: 3,
     name: 'Pierre Lefebvre',
     email: 'p.lefebvre@industrie.com',
     company: 'Industrie Plus',
@@ -59,9 +67,8 @@ const initialUsers = [
 
 const initialProjects = [
   {
-    id: 1,
     name: 'Audit IA - Industrie Plus',
-    clientId: 3,
+    clientId: 'PLACEHOLDER_ID_3', // Will need to resolve this if seeding
     status: 'in_progress',
     priority: 'high',
     startDate: new Date('2024-02-01').toISOString(),
@@ -72,9 +79,8 @@ const initialProjects = [
     team: ['Consultant IA', 'Data Scientist']
   },
   {
-    id: 2,
     name: 'POC Computer Vision - TechCorp',
-    clientId: 1,
+    clientId: 'PLACEHOLDER_ID_1',
     status: 'planned',
     priority: 'medium',
     startDate: new Date('2024-03-15').toISOString(),
@@ -85,9 +91,8 @@ const initialProjects = [
     team: ['Lead Developer', 'ML Engineer']
   },
   {
-    id: 3,
     name: 'Use Case Santé - StartupInnovante',
-    clientId: 2,
+    clientId: 'PLACEHOLDER_ID_2',
     status: 'proposal',
     priority: 'low',
     startDate: null,
@@ -101,7 +106,6 @@ const initialProjects = [
 
 const initialOffers = [
   {
-    id: 1,
     type: 'internship',
     title: 'Stage Data Scientist - 6 mois',
     description: 'Rejoignez notre équipe pour travailler sur des projets IA innovants',
@@ -114,7 +118,6 @@ const initialOffers = [
     applications: 12
   },
   {
-    id: 2,
     type: 'article',
     title: "L'IA au service de l'industrie 4.0",
     description: 'Article de blog sur nos cas d\'usage industriels',
@@ -127,7 +130,6 @@ const initialOffers = [
     applications: 0
   },
   {
-    id: 3,
     type: 'job',
     title: 'Ingénieur Machine Learning Senior',
     description: 'Poste CDI pour renforcer notre équipe ML',
@@ -142,101 +144,134 @@ const initialOffers = [
 ];
 
 export const DataProvider = ({ children }) => {
-  const [users, setUsers] = useState(() => {
-    const saved = localStorage.getItem('horama_users');
-    return saved ? JSON.parse(saved) : initialUsers;
-  });
+  const [users, setUsers] = useState([]);
+  const [projects, setProjects] = useState([]);
+  const [offers, setOffers] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const [projects, setProjects] = useState(() => {
-    const saved = localStorage.getItem('horama_projects');
-    return saved ? JSON.parse(saved) : initialProjects;
-  });
-
-  const [offers, setOffers] = useState(() => {
-    const saved = localStorage.getItem('horama_offers');
-    return saved ? JSON.parse(saved) : initialOffers;
-  });
-
-  useEffect(() => {
-    localStorage.setItem('horama_users', JSON.stringify(users));
-  }, [users]);
+  // Helper to seed data if empty
+  const seedData = async (collectionName, data) => {
+    const colRef = collection(db, collectionName);
+    const snapshot = await getDocs(colRef);
+    if (snapshot.empty) {
+      console.log(`Seeding ${collectionName}...`);
+      for (const item of data) {
+        await addDoc(colRef, item);
+      }
+    }
+  };
 
   useEffect(() => {
-    localStorage.setItem('horama_projects', JSON.stringify(projects));
-  }, [projects]);
+    // Initial Seeding Check (optional, can be removed if not wanted)
+    const seed = async () => {
+      try {
+        await seedData('users', initialUsers);
+        // Note: Linking projects to users programmatically during seed is complex without IDs.
+        // We'll skip complex relation seeding for now or let users create them.
+        await seedData('projects', initialProjects);
+        await seedData('offers', initialOffers);
+      } catch (error) {
+        console.error("Error seeding data:", error);
+      }
+    };
+    seed();
 
-  useEffect(() => {
-    localStorage.setItem('horama_offers', JSON.stringify(offers));
-  }, [offers]);
+    // Real-time listeners
+    const unsubUsers = onSnapshot(collection(db, 'users'), (snapshot) => {
+      setUsers(snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id })));
+    });
 
-  const addUser = (user) => {
+    const unsubProjects = onSnapshot(collection(db, 'projects'), (snapshot) => {
+      setProjects(snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id })));
+    });
+
+    const unsubOffers = onSnapshot(collection(db, 'offers'), (snapshot) => {
+      setOffers(snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id })));
+    });
+
+    setLoading(false);
+
+    return () => {
+      unsubUsers();
+      unsubProjects();
+      unsubOffers();
+    };
+  }, []);
+
+  const addUser = async (user) => {
     const newUser = {
       ...user,
-      id: Math.max(...users.map(u => u.id), 0) + 1,
       createdAt: new Date().toISOString(),
       interactions: [],
       attachments: []
     };
-    setUsers([...users, newUser]);
-    return newUser;
+    const docRef = await addDoc(collection(db, 'users'), newUser);
+    return { ...newUser, id: docRef.id };
   };
 
-  const updateUser = (id, updates) => {
-    setUsers(users.map(user => user.id === id ? { ...user, ...updates } : user));
+  const updateUser = async (id, updates) => {
+    await updateDoc(doc(db, 'users', id), updates);
   };
 
-  const deleteUser = (id) => {
-    setUsers(users.filter(user => user.id !== id));
+  const deleteUser = async (id) => {
+    await deleteDoc(doc(db, 'users', id));
   };
 
-  const addInteraction = (userId, interaction) => {
-    setUsers(users.map(user =>
-      user.id === userId
-        ? { ...user, interactions: [...user.interactions, { ...interaction, date: new Date().toISOString() }] }
-        : user
-    ));
+  const addInteraction = async (userId, interaction) => {
+    // We need to fetch the current user to get existing interactions or use arrayUnion
+    // However, arrayUnion is cleaner but let's stick to the existing logic pattern for now
+    // Actually, updateDoc with arrayUnion is better but 'interactions' is an array of objects.
+    // Let's update the whole array for simplicity or use arrayUnion.
+    // Since interaction needs a date added, let's construct it first.
+
+    // Simplest way: read the user, add to array, update. 
+    // BUT we have the 'users' state already! We can just find the user.
+    const user = users.find(u => u.id === userId);
+    if (user) {
+      const newInteractions = [...(user.interactions || []), { ...interaction, date: new Date().toISOString() }];
+      await updateDoc(doc(db, 'users', userId), { interactions: newInteractions });
+    }
   };
 
-  const addProject = (project) => {
+  const addProject = async (project) => {
     const newProject = {
       ...project,
-      id: Math.max(...projects.map(p => p.id), 0) + 1,
       progress: 0
     };
-    setProjects([...projects, newProject]);
-    return newProject;
+    const docRef = await addDoc(collection(db, 'projects'), newProject);
+    return { ...newProject, id: docRef.id };
   };
 
-  const updateProject = (id, updates) => {
-    setProjects(projects.map(project => project.id === id ? { ...project, ...updates } : project));
+  const updateProject = async (id, updates) => {
+    await updateDoc(doc(db, 'projects', id), updates);
   };
 
-  const deleteProject = (id) => {
-    setProjects(projects.filter(project => project.id !== id));
+  const deleteProject = async (id) => {
+    await deleteDoc(doc(db, 'projects', id));
   };
 
-  const addOffer = (offer) => {
+  const addOffer = async (offer) => {
     const newOffer = {
       ...offer,
-      id: Math.max(...offers.map(o => o.id), 0) + 1,
       applications: 0
     };
-    setOffers([...offers, newOffer]);
-    return newOffer;
+    const docRef = await addDoc(collection(db, 'offers'), newOffer);
+    return { ...newOffer, id: docRef.id };
   };
 
-  const updateOffer = (id, updates) => {
-    setOffers(offers.map(offer => offer.id === id ? { ...offer, ...updates } : offer));
+  const updateOffer = async (id, updates) => {
+    await updateDoc(doc(db, 'offers', id), updates);
   };
 
-  const deleteOffer = (id) => {
-    setOffers(offers.filter(offer => offer.id !== id));
+  const deleteOffer = async (id) => {
+    await deleteDoc(doc(db, 'offers', id));
   };
 
   const value = {
     users,
     projects,
     offers,
+    loading,
     addUser,
     updateUser,
     deleteUser,
