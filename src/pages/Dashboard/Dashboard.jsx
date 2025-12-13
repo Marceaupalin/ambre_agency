@@ -3,6 +3,7 @@ import { Users, FolderKanban, Megaphone, TrendingUp, Calendar, CheckCircle } fro
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import StatusBadge from '../../components/common/StatusBadge';
+import '../../styles/cards.css';
 import './Dashboard.css';
 
 const Dashboard = () => {
@@ -39,65 +40,57 @@ const Dashboard = () => {
   return (
     <div className="dashboard">
       <div className="stats-grid">
-        <div className="stat-card stat-primary">
-          <div className="stat-icon">
-            <Users size={24} />
+        <div className="stat-card stat-glass-card">
+          <div className="stat-icon-wrapper">
+            <Users size={24} className="stat-icon" />
           </div>
-          <div className="stat-content">
-            <p className="stat-label">Total Contacts</p>
-            <h3 className="stat-value">{stats.totalContacts}</h3>
-            <p className="stat-change positive">
-              <TrendingUp size={14} />
-              +{stats.qualifiedLeads} qualifiés
-            </p>
-          </div>
+          <p className="stat-label">Total Contacts</p>
+          <h3 className="stat-value">{stats.totalContacts}</h3>
+          <p className="stat-change positive">
+            <TrendingUp size={14} />
+            +{stats.qualifiedLeads} qualifiés
+          </p>
         </div>
 
-        <div className="stat-card stat-success">
-          <div className="stat-icon">
-            <CheckCircle size={24} />
+        <div className="stat-card stat-glass-card">
+          <div className="stat-icon-wrapper">
+            <CheckCircle size={24} className="stat-icon" />
           </div>
-          <div className="stat-content">
-            <p className="stat-label">Clients Actifs</p>
-            <h3 className="stat-value">{stats.activeClients}</h3>
-            <p className="stat-change">
-              {((stats.activeClients / stats.totalContacts) * 100).toFixed(0)}% conversion
-            </p>
-          </div>
+          <p className="stat-label">Clients Actifs</p>
+          <h3 className="stat-value">{stats.activeClients}</h3>
+          <p className="stat-change">
+            {((stats.activeClients / stats.totalContacts) * 100).toFixed(0)}% conversion
+          </p>
         </div>
 
-        <div className="stat-card stat-warning">
-          <div className="stat-icon">
-            <FolderKanban size={24} />
+        <div className="stat-card stat-glass-card">
+          <div className="stat-icon-wrapper">
+            <FolderKanban size={24} className="stat-icon" />
           </div>
-          <div className="stat-content">
-            <p className="stat-label">Projets en Cours</p>
-            <h3 className="stat-value">{stats.activeProjects}</h3>
-            <p className="stat-change">
-              Sur {projects.length} total
-            </p>
-          </div>
+          <p className="stat-label">Projets en Cours</p>
+          <h3 className="stat-value">{stats.activeProjects}</h3>
+          <p className="stat-change">
+            Sur {projects.length} total
+          </p>
         </div>
 
-        <div className="stat-card stat-info">
-          <div className="stat-icon">
-            <Megaphone size={24} />
+        <div className="stat-card stat-glass-card">
+          <div className="stat-icon-wrapper">
+            <Megaphone size={24} className="stat-icon" />
           </div>
-          <div className="stat-content">
-            <p className="stat-label">Offres Publiées</p>
-            <h3 className="stat-value">{stats.publishedOffers}</h3>
-            <p className="stat-change">
-              {stats.totalApplications} candidatures
-            </p>
-          </div>
+          <p className="stat-label">Offres Publiées</p>
+          <h3 className="stat-value">{stats.publishedOffers}</h3>
+          <p className="stat-change">
+            {stats.totalApplications} candidatures
+          </p>
         </div>
       </div>
 
       <div className="dashboard-grid">
-        <div className="dashboard-card">
+        <div className="dashboard-card list-glass-card">
           <div className="card-header">
             <h3 className="card-title">Interactions Récentes</h3>
-            <Calendar size={20} />
+            <Calendar size={20} color="#FC9E86" />
           </div>
           <div className="interactions-list">
             {recentInteractions.length === 0 ? (
@@ -106,7 +99,7 @@ const Dashboard = () => {
               recentInteractions.map((interaction, index) => (
                 <div
                   key={index}
-                  className="interaction-item"
+                  className="interaction-item list-item-glass"
                 >
                   <div className="interaction-icon">
                     {interactionIcons[interaction.type] || '📌'}
@@ -127,10 +120,10 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="dashboard-card">
+        <div className="dashboard-card list-glass-card">
           <div className="card-header">
             <h3 className="card-title">Projets Actifs</h3>
-            <FolderKanban size={20} />
+            <FolderKanban size={20} color="#FC9E86" />
           </div>
           <div className="projects-list">
             {projects.filter(p => p.status === 'in_progress' || p.status === 'planned').length === 0 ? (
@@ -143,7 +136,7 @@ const Dashboard = () => {
                   return (
                     <div
                       key={project.id}
-                      className="project-item"
+                      className="project-item list-item-glass"
                     >
                       <div className="project-header">
                         <h4 className="project-name">{project.name}</h4>
@@ -170,7 +163,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="dashboard-card">
+        <div className="dashboard-card list-glass-card">
           <div className="card-header">
             <h3 className="card-title">Répartition par Source</h3>
           </div>
@@ -204,10 +197,10 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="dashboard-card">
+        <div className="dashboard-card list-glass-card">
           <div className="card-header">
             <h3 className="card-title">Offres Actives</h3>
-            <Megaphone size={20} />
+            <Megaphone size={20} color="#FC9E86" />
           </div>
           <div className="offers-list">
             {offers.filter(o => o.status === 'published').length === 0 ? (
@@ -224,7 +217,7 @@ const Dashboard = () => {
                   return (
                     <div
                       key={offer.id}
-                      className="offer-item"
+                      className="offer-item list-item-glass"
                     >
                       <div className="offer-header">
                         <span className="offer-type">{typeLabels[offer.type]}</span>

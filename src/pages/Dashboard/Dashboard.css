@@ -1,135 +1,46 @@
 .dashboard {
-  padding: 2rem;
+  padding: 0;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
 }
 
+/* Stat card utilise stat-glass-card depuis cards.css */
 .stat-card {
-  background: white;
-  border-radius: 0.75rem;
-  padding: 1.5rem;
   display: flex;
-  gap: 1rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.stat-card.clickable {
-  cursor: pointer;
-}
-
-.stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.stat-card.clickable:active {
-  transform: translateY(0);
-}
-
-.stat-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-}
-
-.stat-primary .stat-icon {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-}
-
-.stat-success .stat-icon {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-}
-
-.stat-warning .stat-icon {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-}
-
-.stat-info .stat-icon {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-}
-
-.stat-content {
-  flex: 1;
-}
-
-.stat-label {
-  margin: 0;
-  font-size: 0.875rem;
-  color: #64748b;
-  font-weight: 500;
-}
-
-.stat-value {
-  margin: 0.25rem 0;
-  font-size: 2rem;
-  font-weight: 700;
-  color: #1e293b;
-}
-
-.stat-change {
-  margin: 0;
-  font-size: 0.75rem;
-  color: #64748b;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.stat-change.positive {
-  color: #10b981;
+  flex-direction: column;
 }
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 24px;
 }
 
+/* Dashboard card utilise list-glass-card depuis cards.css */
 .dashboard-card {
-  background: white;
-  border-radius: 0.75rem;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.card-header.clickable-header {
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.card-header.clickable-header:hover {
-  color: #3b82f6;
-}
-
-.card-header.clickable-header:hover .card-title {
-  color: #3b82f6;
+  padding: 24px 28px;
+  margin: 0;
+  border-bottom: 1px solid rgba(5, 34, 61, 0.06);
 }
 
 .card-title {
   margin: 0;
   font-size: 1.125rem;
-  font-weight: 600;
-  color: #1e293b;
-  transition: color 0.2s ease;
+  font-weight: 700;
+  color: #05223D;
+  letter-spacing: -0.02em;
 }
 
 .interactions-list,
@@ -137,32 +48,22 @@
 .offers-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 12px;
+  padding: 20px 28px;
 }
 
+/* Interaction items utilise list-item-glass depuis cards.css */
 .interaction-item {
   display: flex;
-  gap: 1rem;
-  padding: 1rem;
-  background: #f8fafc;
-  border-radius: 0.5rem;
-  transition: background 0.2s ease;
-}
-
-.interaction-item.clickable-item {
-  cursor: pointer;
-}
-
-.interaction-item:hover {
-  background: #f1f5f9;
-}
-
-.clickable-item:active {
-  transform: scale(0.98);
+  gap: 16px;
 }
 
 .interaction-icon {
   font-size: 1.5rem;
+  min-width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .interaction-content {
@@ -171,90 +72,100 @@
 
 .interaction-header {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
   align-items: baseline;
-  margin-bottom: 0.25rem;
+  margin-bottom: 4px;
+}
+
+.interaction-header strong {
+  color: #05223D;
+  font-weight: 600;
 }
 
 .interaction-company {
-  color: #64748b;
+  color: #6B7280;
   font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .interaction-note {
-  margin: 0.25rem 0;
+  margin: 6px 0;
   color: #475569;
   font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .interaction-date {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: #9CA3AF;
+  font-weight: 500;
 }
 
+/* Project items utilise list-item-glass depuis cards.css */
 .project-item {
-  padding: 1rem;
-  background: #f8fafc;
-  border-radius: 0.5rem;
-  border-left: 4px solid #3b82f6;
-  transition: all 0.2s ease;
+  position: relative;
+  padding-left: 20px;
 }
 
-.project-item.clickable-item {
-  cursor: pointer;
-}
-
-.project-item.clickable-item:hover {
-  background: #f1f5f9;
-  transform: translateX(4px);
+.project-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: linear-gradient(180deg, #FC9E86 0%, #F0B726 100%);
+  border-radius: 10px;
 }
 
 .project-header {
   display: flex;
   justify-content: space-between;
   align-items: start;
-  margin-bottom: 0.5rem;
+  margin-bottom: 8px;
 }
 
 .project-name {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #1e293b;
+  color: #05223D;
 }
 
 .project-client {
-  margin: 0 0 1rem 0;
-  color: #64748b;
+  margin: 0 0 12px 0;
+  color: #6B7280;
   font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .project-progress {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .progress-bar {
   flex: 1;
   height: 8px;
-  background: #e2e8f0;
+  background: rgba(5, 34, 61, 0.1);
   border-radius: 999px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(90deg, #FC9E86 0%, #F0B726 100%);
   border-radius: 999px;
-  transition: width 0.3s ease;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .progress-text {
   font-size: 0.75rem;
-  font-weight: 600;
-  color: #64748b;
+  font-weight: 700;
+  color: #6B7280;
   min-width: 40px;
   text-align: right;
 }
@@ -263,109 +174,107 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
 .project-budget {
-  font-weight: 600;
-  color: #10b981;
+  font-weight: 700;
+  color: #10B981;
   font-size: 0.875rem;
 }
 
 .source-stats {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 16px;
+  padding: 20px 28px;
 }
 
 .source-item {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 16px;
 }
 
 .source-label {
   min-width: 140px;
   font-size: 0.875rem;
   color: #475569;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .source-bar {
   flex: 1;
-  height: 24px;
-  background: #e2e8f0;
-  border-radius: 0.25rem;
+  height: 28px;
+  background: rgba(5, 34, 61, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 .source-fill {
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
-  transition: width 0.3s ease;
+  background: linear-gradient(90deg, #FC9E86 0%, #F0B726 100%);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(252, 158, 134, 0.3);
 }
 
 .source-count {
   min-width: 30px;
   text-align: right;
-  font-weight: 600;
-  color: #1e293b;
+  font-weight: 700;
+  color: #05223D;
+  font-size: 0.875rem;
 }
 
+/* Offer items utilise list-item-glass depuis cards.css */
 .offer-item {
-  padding: 1rem;
-  background: #f8fafc;
-  border-radius: 0.5rem;
-  transition: all 0.2s ease;
-}
-
-.offer-item.clickable-item {
-  cursor: pointer;
-}
-
-.offer-item:hover {
-  background: #f1f5f9;
-}
-
-.offer-item.clickable-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 16px;
 }
 
 .offer-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: 8px;
 }
 
 .offer-type {
   font-size: 0.875rem;
   font-weight: 600;
+  color: #05223D;
 }
 
 .offer-applications {
   font-size: 0.75rem;
-  color: #64748b;
+  color: #6B7280;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: rgba(252, 158, 134, 0.1);
+  border-radius: 8px;
 }
 
 .offer-title {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 8px 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #1e293b;
+  color: #05223D;
 }
 
 .offer-location {
   margin: 0;
   font-size: 0.875rem;
-  color: #64748b;
+  color: #6B7280;
+  font-weight: 500;
 }
 
 .empty-state {
   text-align: center;
-  color: #94a3b8;
-  padding: 2rem;
+  color: #9CA3AF;
+  padding: 3rem 2rem;
   font-size: 0.875rem;
+  font-weight: 500;
 }
 
 @media (max-width: 768px) {
