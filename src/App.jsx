@@ -1,27 +1,51 @@
-import { useState } from 'react'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { DataProvider } from './contexts/DataContext';
+import Sidebar from './components/Layout/Sidebar';
+import Header from './components/Layout/Header';
+import Dashboard from './pages/Dashboard/Dashboard';
+import Users from './pages/Users/Users';
+import Projects from './pages/Projects/Projects';
+import Offers from './pages/Offers/Offers';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <h1>Projet Horama</h1>
-      </div>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <DataProvider>
+      <Router>
+        <div className="app">
+          <Sidebar />
+          <div className="main-content">
+            <Routes>
+              <Route path="/" element={
+                <>
+                  <Header title="Dashboard" />
+                  <Dashboard />
+                </>
+              } />
+              <Route path="/users" element={
+                <>
+                  <Header title="Gestion des Clients" />
+                  <Users />
+                </>
+              } />
+              <Route path="/projects" element={
+                <>
+                  <Header title="Gestion des Projets" />
+                  <Projects />
+                </>
+              } />
+              <Route path="/offers" element={
+                <>
+                  <Header title="Gestion des Offres" />
+                  <Offers />
+                </>
+              } />
+            </Routes>
+          </div>
+        </div>
+      </Router>
+    </DataProvider>
+  );
 }
 
-export default App
+export default App;
