@@ -1,37 +1,31 @@
-/* Sidebar ultra-moderne avec effet verre */
+/* Sidebar avec effet verre ultra-subtil */
 .sidebar {
   position: fixed;
   left: 20px;
   top: 20px;
   height: calc(100vh - 40px);
   width: 70px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(3.2px);
+  -webkit-backdrop-filter: blur(3.2px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 25px 0;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 1000;
-  box-shadow:
-    0 8px 32px rgba(5, 34, 61, 0.08),
-    0 2px 8px rgba(5, 34, 61, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .sidebar:hover,
 .sidebar:focus-within {
   width: 280px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-  box-shadow:
-    0 20px 60px rgba(5, 34, 61, 0.12),
-    0 8px 24px rgba(5, 34, 61, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
 }
 
 /* Logo */
@@ -77,15 +71,15 @@
   display: flex;
   align-items: center;
   padding: 14px 16px;
-  color: #6B7280;
+  color: rgba(5, 34, 61, 0.8);
   text-decoration: none;
-  border-radius: 16px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
-  overflow: hidden;
   white-space: nowrap;
   font-weight: 500;
   font-size: 14px;
+  background: transparent;
 }
 
 .sidebar-nav-item::before {
@@ -98,7 +92,7 @@
   height: 0;
   background: linear-gradient(180deg, #FC9E86 0%, #F0B726 100%);
   border-radius: 0 10px 10px 0;
-  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sidebar-nav-item:hover::before,
@@ -107,21 +101,21 @@
 }
 
 .sidebar-nav-item:hover {
-  background: linear-gradient(135deg,
-    rgba(252, 158, 134, 0.08) 0%,
-    rgba(240, 183, 38, 0.08) 100%);
   color: #FC9E86;
   transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  box-shadow: 0 2px 10px rgba(252, 158, 134, 0.1);
 }
 
 .sidebar-nav-item.active {
-  background: linear-gradient(135deg,
-    rgba(252, 158, 134, 0.15) 0%,
-    rgba(240, 183, 38, 0.15) 100%);
   color: #FC9E86;
-  box-shadow:
-    0 4px 12px rgba(252, 158, 134, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 2px 15px rgba(252, 158, 134, 0.15);
 }
 
 .nav-icon {
@@ -166,7 +160,7 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  border-top: 1px solid rgba(5, 34, 61, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   margin-top: 20px;
 }
 

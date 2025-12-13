@@ -1,25 +1,47 @@
-/* Styles communs pour toutes les cartes avec glassmorphism */
+/* Styles communs pour toutes les cartes avec Apple Glassmorphism */
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 24px;
   padding: 28px;
   box-shadow:
-    0 8px 32px rgba(5, 34, 61, 0.06),
-    0 2px 8px rgba(5, 34, 61, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    0 8px 32px 0 rgba(31, 38, 135, 0.15),
+    0 4px 16px 0 rgba(31, 38, 135, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.8);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(145deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.3) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .glass-card:hover {
   transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(60px) saturate(200%);
+  -webkit-backdrop-filter: blur(60px) saturate(200%);
   box-shadow:
-    0 20px 60px rgba(5, 34, 61, 0.1),
-    0 8px 24px rgba(5, 34, 61, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 20px 70px 0 rgba(31, 38, 135, 0.2),
+    0 8px 32px 0 rgba(31, 38, 135, 0.15),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 1px 3px 0 rgba(255, 255, 255, 0.9);
 }
 
 .glass-card-title {
@@ -36,19 +58,20 @@
   line-height: 1.6;
 }
 
-/* Stat Cards */
+/* Stat Cards avec Apple Glass */
 .stat-glass-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
   padding: 24px;
   box-shadow:
-    0 8px 32px rgba(5, 34, 61, 0.06),
-    0 2px 8px rgba(5, 34, 61, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    0 8px 32px 0 rgba(31, 38, 135, 0.15),
+    0 4px 16px 0 rgba(31, 38, 135, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.8);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
 }
@@ -62,15 +85,36 @@
   height: 4px;
   background: linear-gradient(90deg, #FC9E86 0%, #F0B726 100%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 22px 22px 0 0;
+}
+
+.stat-glass-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  padding: 1px;
+  background: linear-gradient(145deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.3) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .stat-glass-card:hover {
   transform: translateY(-6px) scale(1.02);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(60px) saturate(200%);
+  -webkit-backdrop-filter: blur(60px) saturate(200%);
   box-shadow:
-    0 20px 60px rgba(252, 158, 134, 0.12),
-    0 8px 24px rgba(252, 158, 134, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 20px 70px 0 rgba(252, 158, 134, 0.25),
+    0 8px 32px 0 rgba(252, 158, 134, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 1px 3px 0 rgba(255, 255, 255, 0.9);
 }
 
 .stat-glass-card:hover::before {
@@ -131,27 +175,49 @@
   color: #EF4444;
 }
 
-/* Liste Cards */
+/* Liste Cards avec Apple Glass */
 .list-glass-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
   overflow: hidden;
   box-shadow:
-    0 8px 32px rgba(5, 34, 61, 0.06),
-    0 2px 8px rgba(5, 34, 61, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    0 8px 32px 0 rgba(31, 38, 135, 0.15),
+    0 4px 16px 0 rgba(31, 38, 135, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.8);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.list-glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  padding: 1px;
+  background: linear-gradient(145deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.3) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .list-glass-card:hover {
   transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(60px) saturate(200%);
+  -webkit-backdrop-filter: blur(60px) saturate(200%);
   box-shadow:
-    0 20px 60px rgba(5, 34, 61, 0.1),
-    0 8px 24px rgba(5, 34, 61, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 20px 70px 0 rgba(31, 38, 135, 0.2),
+    0 8px 32px 0 rgba(31, 38, 135, 0.15),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 1px 3px 0 rgba(255, 255, 255, 0.9);
 }
 
 .list-card-header {
@@ -174,14 +240,20 @@
   padding: 20px 28px;
 }
 
-/* Items dans les listes */
+/* Items dans les listes avec Apple Glass */
 .list-item-glass {
   padding: 16px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   margin-bottom: 12px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  box-shadow:
+    0 2px 8px rgba(31, 38, 135, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3);
 }
 
 .list-item-glass:last-child {
@@ -189,10 +261,15 @@
 }
 
 .list-item-glass:hover {
-  background: rgba(252, 158, 134, 0.08);
-  border-color: rgba(252, 158, 134, 0.2);
+  background: rgba(252, 158, 134, 0.12);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-color: rgba(252, 158, 134, 0.25);
   transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(252, 158, 134, 0.1);
+  box-shadow:
+    0 4px 16px rgba(252, 158, 134, 0.15),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
 /* Buttons glassmorphism */
