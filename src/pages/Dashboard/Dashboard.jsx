@@ -1,5 +1,4 @@
 import { useData } from '../../contexts/DataContext';
-import { useNavigate } from 'react-router-dom';
 import { Users, FolderKanban, Megaphone, TrendingUp, Calendar, CheckCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
@@ -8,7 +7,6 @@ import './Dashboard.css';
 
 const Dashboard = () => {
   const { users, projects, offers } = useData();
-  const navigate = useNavigate();
 
   const stats = {
     totalContacts: users.length,
@@ -41,7 +39,7 @@ const Dashboard = () => {
   return (
     <div className="dashboard">
       <div className="stats-grid">
-        <div className="stat-card stat-primary clickable" onClick={() => navigate('/users?status=all')}>
+        <div className="stat-card stat-primary">
           <div className="stat-icon">
             <Users size={24} />
           </div>
@@ -55,7 +53,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="stat-card stat-success clickable" onClick={() => navigate('/users?status=client')}>
+        <div className="stat-card stat-success">
           <div className="stat-icon">
             <CheckCircle size={24} />
           </div>
@@ -68,7 +66,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="stat-card stat-warning clickable" onClick={() => navigate('/projects?status=in_progress')}>
+        <div className="stat-card stat-warning">
           <div className="stat-icon">
             <FolderKanban size={24} />
           </div>
@@ -81,7 +79,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="stat-card stat-info clickable" onClick={() => navigate('/offers?type=all')}>
+        <div className="stat-card stat-info">
           <div className="stat-icon">
             <Megaphone size={24} />
           </div>
@@ -97,7 +95,7 @@ const Dashboard = () => {
 
       <div className="dashboard-grid">
         <div className="dashboard-card">
-          <div className="card-header clickable-header" onClick={() => navigate('/users?status=all')}>
+          <div className="card-header">
             <h3 className="card-title">Interactions Récentes</h3>
             <Calendar size={20} />
           </div>
@@ -108,8 +106,7 @@ const Dashboard = () => {
               recentInteractions.map((interaction, index) => (
                 <div
                   key={index}
-                  className="interaction-item clickable-item"
-                  onClick={() => navigate('/users?status=' + interaction.user.status)}
+                  className="interaction-item"
                 >
                   <div className="interaction-icon">
                     {interactionIcons[interaction.type] || '📌'}
@@ -131,7 +128,7 @@ const Dashboard = () => {
         </div>
 
         <div className="dashboard-card">
-          <div className="card-header clickable-header" onClick={() => navigate('/projects?status=in_progress')}>
+          <div className="card-header">
             <h3 className="card-title">Projets Actifs</h3>
             <FolderKanban size={20} />
           </div>
@@ -146,8 +143,7 @@ const Dashboard = () => {
                   return (
                     <div
                       key={project.id}
-                      className="project-item clickable-item"
-                      onClick={() => navigate('/projects?status=' + project.status)}
+                      className="project-item"
                     >
                       <div className="project-header">
                         <h4 className="project-name">{project.name}</h4>
@@ -209,7 +205,7 @@ const Dashboard = () => {
         </div>
 
         <div className="dashboard-card">
-          <div className="card-header clickable-header" onClick={() => navigate('/offers?type=all')}>
+          <div className="card-header">
             <h3 className="card-title">Offres Actives</h3>
             <Megaphone size={20} />
           </div>
@@ -228,8 +224,7 @@ const Dashboard = () => {
                   return (
                     <div
                       key={offer.id}
-                      className="offer-item clickable-item"
-                      onClick={() => navigate('/offers?type=' + offer.type)}
+                      className="offer-item"
                     >
                       <div className="offer-header">
                         <span className="offer-type">{typeLabels[offer.type]}</span>

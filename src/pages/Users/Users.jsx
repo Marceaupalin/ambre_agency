@@ -27,14 +27,20 @@ const Users = () => {
     type: 'email',
     note: ''
   });
-  const [filterStatus, setFilterStatus] = useState('all');
+
+  const statusParam = searchParams.get('status');
+  const validStatuses = ['all', 'contact', 'qualified', 'client'];
+  const filterStatus = validStatuses.includes(statusParam) ? statusParam : 'all';
 
   useEffect(() => {
-    const statusParam = searchParams.get('status');
-    if (statusParam && ['all', 'contact', 'qualified', 'client'].includes(statusParam)) {
-      setFilterStatus(statusParam);
+    if (!statusParam) {
+      setSearchParams({ status: 'all' }, { replace: true });
     }
-  }, [searchParams]);
+  }, [statusParam, setSearchParams]);
+
+  const handleFilterChange = (status) => {
+    setSearchParams({ status });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -121,25 +127,25 @@ const Users = () => {
       <div className="filters">
         <button
           className={`filter-btn ${filterStatus === 'all' ? 'active' : ''}`}
-          onClick={() => setFilterStatus('all')}
+          onClick={() => handleFilterChange('all')}
         >
           Tous ({users.length})
         </button>
         <button
           className={`filter-btn ${filterStatus === 'contact' ? 'active' : ''}`}
-          onClick={() => setFilterStatus('contact')}
+          onClick={() => handleFilterChange('contact')}
         >
           Contacts ({users.filter(u => u.status === 'contact').length})
         </button>
         <button
           className={`filter-btn ${filterStatus === 'qualified' ? 'active' : ''}`}
-          onClick={() => setFilterStatus('qualified')}
+          onClick={() => handleFilterChange('qualified')}
         >
           Qualifiés ({users.filter(u => u.status === 'qualified').length})
         </button>
         <button
           className={`filter-btn ${filterStatus === 'client' ? 'active' : ''}`}
-          onClick={() => setFilterStatus('client')}
+          onClick={() => handleFilterChange('client')}
         >
           Clients ({users.filter(u => u.status === 'client').length})
         </button>

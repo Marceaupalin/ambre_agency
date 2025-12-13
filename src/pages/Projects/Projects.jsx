@@ -10,7 +10,7 @@ import './Projects.css';
 
 const Projects = () => {
   const { projects, users, addProject, updateProject, deleteProject } = useData();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -25,14 +25,20 @@ const Projects = () => {
     budget: '',
     team: ''
   });
-  const [filterStatus, setFilterStatus] = useState('all');
+
+  const statusParam = searchParams.get('status');
+  const validStatuses = ['all', 'proposal', 'planned', 'in_progress', 'completed', 'cancelled'];
+  const filterStatus = validStatuses.includes(statusParam) ? statusParam : 'all';
 
   useEffect(() => {
-    const statusParam = searchParams.get('status');
-    if (statusParam && ['all', 'proposal', 'planned', 'in_progress', 'completed', 'cancelled'].includes(statusParam)) {
-      setFilterStatus(statusParam);
+    if (!statusParam) {
+      setSearchParams({ status: 'all' }, { replace: true });
     }
-  }, [searchParams]);
+  }, [statusParam, setSearchParams]);
+
+  const handleFilterChange = (status) => {
+    setSearchParams({ status });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -117,31 +123,31 @@ const Projects = () => {
       <div className="filters">
         <button
           className={`filter-btn ${filterStatus === 'all' ? 'active' : ''}`}
-          onClick={() => setFilterStatus('all')}
+          onClick={() => handleFilterChange('all')}
         >
           Tous ({projects.length})
         </button>
         <button
           className={`filter-btn ${filterStatus === 'proposal' ? 'active' : ''}`}
-          onClick={() => setFilterStatus('proposal')}
+          onClick={() => handleFilterChange('proposal')}
         >
           Propositions ({projects.filter(p => p.status === 'proposal').length})
         </button>
         <button
           className={`filter-btn ${filterStatus === 'planned' ? 'active' : ''}`}
-          onClick={() => setFilterStatus('planned')}
+          onClick={() => handleFilterChange('planned')}
         >
           Planifiés ({projects.filter(p => p.status === 'planned').length})
         </button>
         <button
           className={`filter-btn ${filterStatus === 'in_progress' ? 'active' : ''}`}
-          onClick={() => setFilterStatus('in_progress')}
+          onClick={() => handleFilterChange('in_progress')}
         >
           En cours ({projects.filter(p => p.status === 'in_progress').length})
         </button>
         <button
           className={`filter-btn ${filterStatus === 'completed' ? 'active' : ''}`}
-          onClick={() => setFilterStatus('completed')}
+          onClick={() => handleFilterChange('completed')}
         >
           Terminés ({projects.filter(p => p.status === 'completed').length})
         </button>

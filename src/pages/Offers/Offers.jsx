@@ -10,7 +10,7 @@ import './Offers.css';
 
 const Offers = () => {
   const { offers, addOffer, updateOffer, deleteOffer } = useData();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   const [selectedOffer, setSelectedOffer] = useState(null);
@@ -28,14 +28,20 @@ const Offers = () => {
     category: '',
     content: ''
   });
-  const [filterType, setFilterType] = useState('all');
+
+  const typeParam = searchParams.get('type');
+  const validTypes = ['all', 'job', 'internship', 'article'];
+  const filterType = validTypes.includes(typeParam) ? typeParam : 'all';
 
   useEffect(() => {
-    const typeParam = searchParams.get('type');
-    if (typeParam && ['all', 'job', 'internship', 'article'].includes(typeParam)) {
-      setFilterType(typeParam);
+    if (!typeParam) {
+      setSearchParams({ type: 'all' }, { replace: true });
     }
-  }, [searchParams]);
+  }, [typeParam, setSearchParams]);
+
+  const handleFilterChange = (type) => {
+    setSearchParams({ type });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -140,25 +146,25 @@ const Offers = () => {
       <div className="filters">
         <button
           className={`filter-btn ${filterType === 'all' ? 'active' : ''}`}
-          onClick={() => setFilterType('all')}
+          onClick={() => handleFilterChange('all')}
         >
           Toutes ({offers.length})
         </button>
         <button
           className={`filter-btn ${filterType === 'job' ? 'active' : ''}`}
-          onClick={() => setFilterType('job')}
+          onClick={() => handleFilterChange('job')}
         >
           Emplois ({offers.filter(o => o.type === 'job').length})
         </button>
         <button
           className={`filter-btn ${filterType === 'internship' ? 'active' : ''}`}
-          onClick={() => setFilterType('internship')}
+          onClick={() => handleFilterChange('internship')}
         >
           Stages ({offers.filter(o => o.type === 'internship').length})
         </button>
         <button
           className={`filter-btn ${filterType === 'article' ? 'active' : ''}`}
-          onClick={() => setFilterType('article')}
+          onClick={() => handleFilterChange('article')}
         >
           Articles ({offers.filter(o => o.type === 'article').length})
         </button>
