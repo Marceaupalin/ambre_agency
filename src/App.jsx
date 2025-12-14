@@ -10,14 +10,14 @@ import Projects from './pages/Projects/Projects';
 import Offers from './pages/Offers/Offers';
 
 // Site Pages
-import Home from './pages/Home';
-import News from './pages/News';
-import NewsArticlePage from './pages/NewsArticlePage';
-import ServicesPage from './pages/Services';
-import ConferencesPage from './pages/Conferences';
-import ExpertisePage from './pages/Expertise';
-import JobDetails from './pages/JobDetails';
-import ContactPage from './pages/ContactPage';
+import Home from './pages/Site/Home';
+import News from './pages/Site/News';
+import NewsArticlePage from './pages/Site/NewsArticlePage';
+import ServicesPage from './pages/Site/Services';
+import ConferencesPage from './pages/Site/Conferences';
+import ExpertisePage from './pages/Site/Expertise';
+import JobDetails from './pages/Site/JobDetails';
+import ContactPage from './pages/Site/ContactPage';
 
 import './site.css'; // Import Site Styles first
 import './App.css'; // Import CRM Styles (overrides if necessary)

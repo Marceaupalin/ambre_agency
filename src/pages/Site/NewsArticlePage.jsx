@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import Navbar from '../../components/Site/Navbar'
+import Footer from '../../components/Site/Footer'
 import { ArrowLeft, Clock, Tag, Share2 } from 'lucide-react'
-import { articles } from '../data/articles'
+import { articles } from '../../data/articles'
 import './NewsArticlePage.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const NewsArticlePage = () => {
     const { id } = useParams()

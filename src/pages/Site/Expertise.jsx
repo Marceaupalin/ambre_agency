@@ -1,12 +1,12 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { useScrollReveal } from '../hooks/useScrollReveal'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import { useScrollReveal } from '../../hooks/useScrollReveal'
+import Navbar from '../../components/Site/Navbar'
+import Footer from '../../components/Site/Footer'
 import { Server, Cpu, Cloud, Code, Database, Shield, Lock, Layers, Activity, GitBranch, Terminal, Eye, ChevronDown } from 'lucide-react'
-import { useTilt } from '../hooks/useTilt'
+import { useTilt } from '../../hooks/useTilt'
 import { Link } from 'react-router-dom'
 import './Expertise.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const TechCard = ({ category, items, icon }) => {
     // ... same as before

@@ -7,10 +7,10 @@ const Sidebar = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const navItems = [
-    { path: '/', icon: LayoutDashboard, label: 'Dashboard' },
-    { path: '/users', icon: Users, label: 'Clients' },
-    { path: '/projects', icon: FolderKanban, label: 'Projets' },
-    { path: '/offers', icon: Megaphone, label: 'Offres' }
+    { path: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+    { path: '/dashboard/users', icon: Users, label: 'Clients' },
+    { path: '/dashboard/projects', icon: FolderKanban, label: 'Projets' },
+    { path: '/dashboard/offers', icon: Megaphone, label: 'Offres' }
   ];
 
   const toggleMobileMenu = () => {
@@ -47,7 +47,7 @@ const Sidebar = () => {
               key={item.path}
               to={item.path}
               className={({ isActive }) => `sidebar-nav-item ${isActive ? 'active' : ''}`}
-              end={item.path === '/'}
+              end={item.path === '/dashboard'}
               onClick={closeMobileMenu}
             >
               <div className="nav-icon">

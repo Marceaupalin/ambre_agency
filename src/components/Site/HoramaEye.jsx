@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import eyeBase from '../assets/eye-base.png'
+import eyeBase from '../../assets/eye-base.png'
 
 
 const HoramaEye = () => {

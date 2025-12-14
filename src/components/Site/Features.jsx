@@ -1,8 +1,8 @@
 import { useRef, useState, useEffect } from 'react'
 import './Features.css'
 import { Eye, ShieldCheck, FileText, Cpu, Server } from 'lucide-react'
-import { useTilt } from '../hooks/useTilt'
-import { useLanguage } from '../context/LanguageContext'
+import { useTilt } from '../../hooks/useTilt'
+import { useLanguage } from '../../context/LanguageContext'
 
 const FeatureCard = ({ service }) => {
     // Apply tilt to each individual card

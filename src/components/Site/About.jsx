@@ -1,6 +1,6 @@
 import { Shield } from 'lucide-react'
 import './About.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const About = () => {
     const { t } = useLanguage()

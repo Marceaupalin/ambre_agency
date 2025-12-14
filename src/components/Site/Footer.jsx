@@ -1,8 +1,8 @@
-import logoNew from '../assets/logo-new.png'
+import logoNew from '../../assets/logo-new.png'
 import './Footer.css'
 import { Link } from 'react-router-dom'
 import { Linkedin, Mail, MapPin } from 'lucide-react'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const Footer = () => {
     const { t } = useLanguage()
@@ -54,6 +54,7 @@ const Footer = () => {
                 <div className="legal-links">
                     <Link to="/legal">{t('footer_legal')}</Link>
                     <Link to="/privacy">{t('footer_privacy')}</Link>
+                    <Link to="/dashboard">Admin</Link>
                 </div>
             </div>
         </footer>

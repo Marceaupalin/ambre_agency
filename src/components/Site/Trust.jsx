@@ -1,7 +1,7 @@
-import baptisteImg from '../assets/baptiste.png'
+import baptisteImg from '../../assets/baptiste.png'
 import { User, CheckCircle, Quote } from 'lucide-react'
 import './Trust.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const Trust = () => {
     const { t } = useLanguage()

@@ -1,11 +1,11 @@
 import { useEffect, useState, useRef } from 'react'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import Navbar from '../../components/Site/Navbar'
+import Footer from '../../components/Site/Footer'
 import { MapPin, Phone, Mail, Clock, ArrowRight, Upload, Calendar, MessageSquare } from 'lucide-react'
-import '../components/Contact.css'
+import '../../components/Site/Contact.css'
 import './ContactPage.css'
-import CalendlyWidget from '../components/CalendlyWidget'
-import { useLanguage } from '../context/LanguageContext'
+import CalendlyWidget from '../../components/Site/CalendlyWidget'
+import { useLanguage } from '../../context/LanguageContext'
 
 const ContactPage = () => {
     const { t } = useLanguage()

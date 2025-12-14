@@ -1,12 +1,12 @@
 import { useEffect, useState, useRef } from 'react'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import Navbar from '../../components/Site/Navbar'
+import Footer from '../../components/Site/Footer'
 import { Eye, ShieldCheck, FileText, Cpu, Server, CheckCircle, ArrowRight, Shield, Globe, Video, Activity, Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useTilt } from '../hooks/useTilt'
-import { useScrollReveal } from '../hooks/useScrollReveal'
+import { useTilt } from '../../hooks/useTilt'
+import { useScrollReveal } from '../../hooks/useScrollReveal'
 import './Services.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const ServiceItem = ({ service, index, isActive, setRef }) => {
     // Inner tilt (visual only)

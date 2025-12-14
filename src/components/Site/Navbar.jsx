@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import logo from '../assets/logo-horizontal.png'
-import { useScrollReveal } from '../hooks/useScrollReveal'
-import { useLanguage } from '../context/LanguageContext'
+import logo from '../../assets/logo-horizontal.png'
+import { useScrollReveal } from '../../hooks/useScrollReveal'
+import { useLanguage } from '../../context/LanguageContext'
 import './Navbar.css'
 
 const Navbar = () => {

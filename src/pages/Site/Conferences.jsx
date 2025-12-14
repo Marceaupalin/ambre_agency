@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import Navbar from '../../components/Site/Navbar'
+import Footer from '../../components/Site/Footer'
 import { Mic, Users, ClipboardCheck, CheckCircle, ArrowRight, Brain, Shield, Code, Database, Lock, Activity } from 'lucide-react'
-import { useTilt } from '../hooks/useTilt'
+import { useTilt } from '../../hooks/useTilt'
 import './Conferences.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const FormatCard = ({ format, index }) => {
     const tiltRef = useTilt({ max: 5, perspective: 1500, scale: 1.01 })

@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import './Hero.css'
 import { ArrowRight, CheckCircle, Shield, Database, Lock, Cpu, Activity } from 'lucide-react'
-import { useTilt } from '../hooks/useTilt'
+import { useTilt } from '../../hooks/useTilt'
 import { useEffect, useRef } from 'react'
 import HoramaEye from './HoramaEye'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const Hero = () => {
     const { t } = useLanguage()

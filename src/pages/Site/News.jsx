@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import Navbar from '../../components/Site/Navbar'
+import Footer from '../../components/Site/Footer'
 import { Clock, ArrowRight, Tag, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './News.css'
-import { useTilt } from '../hooks/useTilt'
-import { articles } from '../data/articles'
-import { useLanguage } from '../context/LanguageContext'
+import { useTilt } from '../../hooks/useTilt'
+import { articles } from '../../data/articles'
+import { useLanguage } from '../../context/LanguageContext'
 
 const NewsCard = ({ article, className, delay }) => {
     const tiltRef = useTilt({ max: 3, perspective: 2000, scale: 1.01 })
@@ -40,7 +40,7 @@ const NewsCard = ({ article, className, delay }) => {
     )
 }
 
-import { jobs } from '../data/jobs'
+import { jobs } from '../../data/jobs'
 
 // ... imports
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import './Methodology.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const Methodology = () => {
     const timelineRef = useRef(null)

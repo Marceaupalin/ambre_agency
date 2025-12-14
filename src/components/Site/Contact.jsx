@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import './Contact.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const Contact = () => {
     const { t } = useLanguage()

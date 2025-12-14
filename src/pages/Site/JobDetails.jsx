@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import Navbar from '../../components/Site/Navbar'
+import Footer from '../../components/Site/Footer'
 import { ArrowLeft, MapPin, Clock, Briefcase, CheckCircle, Mail, X } from 'lucide-react'
-import { jobs } from '../data/jobs'
+import { jobs } from '../../data/jobs'
 import './JobDetails.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const JobDetails = () => {
     const { id } = useParams()

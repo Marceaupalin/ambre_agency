@@ -1,8 +1,8 @@
 import { Cpu, Layers, GraduationCap, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useScrollReveal } from '../hooks/useScrollReveal'
+import { useScrollReveal } from '../../hooks/useScrollReveal'
 import './Verticals.css'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../../context/LanguageContext'
 
 const Verticals = () => {
     useScrollReveal()
