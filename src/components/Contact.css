@@ -1,0 +1,130 @@
+.contact {
+    padding: 6rem 0;
+    background: transparent;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    padding: 4rem;
+    border-radius: 24px;
+    margin-bottom: 6rem;
+    /* Heavy Glass Effect */
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+.contact-text .section-title {
+    text-align: left;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+}
+
+.contact-text .section-title::after {
+    margin: 1rem 0 0;
+}
+
+.contact-text p {
+    color: var(--color-text-secondary);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+.contact-info {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 2rem;
+    border-radius: 16px;
+}
+
+.contact-info h3 {
+    font-size: 1.2rem;
+    color: var(--oxford-blue);
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--oxford-blue);
+    font-size: 0.9rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--oxford-blue);
+    box-shadow: 0 0 0 3px rgba(5, 34, 61, 0.1);
+}
+
+/* High specificity to ensure flex row applies */
+.contact-form .form-group.checkbox-group {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 0.8rem;
+    text-align: left;
+}
+
+.contact-form .form-group.checkbox-group input {
+    margin-top: 0.25rem;
+    width: auto !important;
+    flex-shrink: 0;
+    display: inline-block !important;
+}
+
+.contact-form .form-group.checkbox-group label {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0 !important;
+    padding-top: 0;
+    display: inline !important;
+    width: auto !important;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.cta-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.cta-section h2 {
+    font-size: 2.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--oxford-blue);
+}
+
+@media (max-width: 900px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+    }
+}

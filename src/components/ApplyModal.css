@@ -1,0 +1,220 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 34, 61, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    /* Fallback */
+    background: rgba(255, 255, 255, 0.95);
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    animation: slideUp 0.3s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    transition: color 0.2s;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    color: var(--oxford-blue);
+}
+
+.modal-header h2 {
+    font-size: 1.8rem;
+    color: var(--oxford-blue);
+    margin-bottom: 0.5rem;
+}
+
+.modal-header p {
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Form Styles */
+.apply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--oxford-blue);
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.8);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--salmon);
+    box-shadow: 0 0 0 3px rgba(252, 158, 134, 0.1);
+}
+
+/* File Upload Styles */
+.file-drop-zone {
+    border: 2px dashed rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    background: rgba(var(--oxford-blue-rgb), 0.02);
+    transition: all 0.2s;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.file-drop-zone:hover {
+    border-color: var(--salmon);
+    background: rgba(252, 158, 134, 0.05);
+    color: var(--salmon);
+}
+
+.file-drop-zone.filled {
+    border-style: solid;
+    border-color: var(--seagreen);
+    background: rgba(0, 200, 83, 0.05);
+    color: var(--seagreen);
+}
+
+.file-drop-zone.filled svg {
+    color: var(--seagreen);
+}
+
+/* Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-text:hover {
+    color: var(--oxford-blue);
+}
+
+/* Success State */
+.success-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.success-icon {
+    color: var(--seagreen);
+    margin-bottom: 1.5rem;
+}
+
+.success-state h2 {
+    font-size: 2rem;
+    color: var(--oxford-blue);
+    margin-bottom: 1rem;
+}
+
+.success-state p {
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+    max-width: 400px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+    margin-right: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+}

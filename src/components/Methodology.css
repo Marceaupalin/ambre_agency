@@ -1,0 +1,210 @@
+.methodology {
+    padding: 8rem 0;
+    background-color: transparent;
+    /* Show global mesh */
+    overflow: hidden;
+    /* Prevent localized overflow */
+}
+
+.timeline-line-container {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: rgba(5, 34, 61, 0.1);
+    transform: translateX(-50%);
+    border-radius: 4px;
+    z-index: 0;
+}
+
+.timeline-line-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    /* Will be animated */
+    background: var(--gradient-accent);
+    border-radius: 4px;
+    transition: height 0.1s linear;
+    box-shadow: 0 0 15px rgba(252, 158, 134, 0.5);
+}
+
+.methodology-timeline {
+    position: relative;
+    padding: 4rem 0;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.steps-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+.step-card-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+/* Dots on the line */
+.step-dot {
+    position: absolute;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: var(--white);
+    border: 4px solid var(--color-text-secondary);
+    border-radius: 50%;
+    transform: translate(-50%, 0);
+    z-index: 2;
+    transition: all 0.4s ease;
+}
+
+/* .step-dot.active moved to later in file to support combined transform */
+
+/* Card Positioning */
+.step-card {
+    width: 100%;
+    /* Fill the grid column */
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    max-width: 450px;
+    /* Prevent being too wide on huge screens */
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Alternating Layout */
+
+
+/* Actually, flex-end pushes content to right. 
+   odd -> left side? 
+   Let's be precise.
+   Right side (flex-start) vs Left side (flex-end) relative to center?
+   Better approach: always 50% width + margins.
+*/
+
+.step-card-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    /* Space for line */
+    align-items: center;
+}
+
+/* Odd items: Card on Left (Column 1) */
+.step-card-wrapper:nth-child(odd) .step-card {
+    grid-column: 1;
+    text-align: right;
+    justify-self: end;
+    /* Push against center line */
+}
+
+.step-card-wrapper:nth-child(odd) .step-number {
+    right: auto;
+    left: 1.5rem;
+    /* Flip number position */
+}
+
+/* Even items: Card on Right (Column 3) */
+.step-card-wrapper:nth-child(even) .step-card {
+    grid-column: 3;
+    text-align: left;
+    justify-self: start;
+    /* Push against center line */
+}
+
+/* Reset Dot to be in center col */
+.step-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    grid-column: auto;
+    /* Remove grid dependence */
+    z-index: 5;
+}
+
+.step-dot.active {
+    border-color: var(--salmon);
+    background: var(--salmon);
+    box-shadow: 0 0 0 6px rgba(252, 158, 134, 0.2);
+    /* Maintain centering while scaling */
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.step-number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--oxford-blue);
+    opacity: 0.05;
+    position: absolute;
+    top: 0.5rem;
+    right: 1.5rem;
+    line-height: 1;
+}
+
+.step-card h3 {
+    font-size: 1.5rem;
+    color: var(--oxford-blue);
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.step-card p {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .timeline-line-container {
+        left: 30px;
+    }
+
+    .step-card-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 60px;
+        /* Space for line on left */
+    }
+
+    .step-dot {
+        position: absolute;
+        left: 30px;
+        margin: 0;
+        transform: translate(-50%, 40px);
+        /* Align with card top approx */
+    }
+
+    .step-card {
+        width: 100%;
+        text-align: left !important;
+    }
+
+    .step-card-wrapper:nth-child(odd) .step-card,
+    .step-card-wrapper:nth-child(even) .step-card {
+        margin: 0;
+    }
+}
