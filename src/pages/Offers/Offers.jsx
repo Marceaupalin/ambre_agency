@@ -27,7 +27,9 @@ const Offers = () => {
     requirements: '',
     author: '',
     category: '',
-    content: ''
+    content: '',
+    image: '',
+    excerpt: ''
   });
 
   const typeParam = searchParams.get('type');
@@ -84,7 +86,9 @@ const Offers = () => {
         requirements: '',
         author: '',
         category: '',
-        content: ''
+        content: '',
+        image: '',
+        excerpt: ''
       });
     }
     setIsModalOpen(true);
@@ -310,6 +314,15 @@ const Offers = () => {
             <>
               <div className="form-row">
                 <div className="form-group">
+                  <label>URL Image</label>
+                  <input
+                    type="text"
+                    value={formData.image}
+                    onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                    placeholder="https://..."
+                  />
+                </div>
+                <div className="form-group">
                   <label>Auteur</label>
                   <input
                     type="text"
@@ -317,24 +330,24 @@ const Offers = () => {
                     onChange={(e) => setFormData({ ...formData, author: e.target.value })}
                   />
                 </div>
-
-                <div className="form-group">
-                  <label>Catégorie</label>
-                  <input
-                    type="text"
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  />
-                </div>
               </div>
 
               <div className="form-group">
-                <label>Contenu</label>
+                <label>Extrait (Excerpt)</label>
                 <textarea
-                  rows="8"
-                  value={formData.content}
-                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  placeholder="Rédigez le contenu de l'article..."
+                  rows="2"
+                  value={formData.excerpt}
+                  onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
+                  placeholder="Bref résumé..."
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Catégorie</label>
+                <input
+                  type="text"
+                  value={formData.category}
+                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 />
               </div>
             </>
@@ -382,6 +395,16 @@ const Offers = () => {
               </div>
             </>
           )}
+
+          <div className="form-group">
+            <label>Contenu Complet (HTML autorisé)</label>
+            <textarea
+              rows="8"
+              value={formData.content}
+              onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+              placeholder={formData.type === 'article' ? "Rédigez le contenu de l'article..." : "Détails complets de l'offre..."}
+            />
+          </div>
 
           <div className="form-actions">
             <button type="button" className="btn-secondary" onClick={closeModal}>

@@ -2,10 +2,10 @@
   padding: 0;
 }
 
-.stats-grid {
+.dashboard-stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   margin-bottom: 32px;
 }
 
@@ -60,7 +60,8 @@
   padding: 24px 28px;
   margin: 0;
   border-bottom: 1px solid rgba(5, 34, 61, 0.06);
-  flex-shrink: 0; /* Header ne rétrécit pas */
+  flex-shrink: 0;
+  /* Header ne rétrécit pas */
 }
 
 .card-title {
@@ -79,8 +80,10 @@
   flex-direction: column;
   gap: 12px;
   padding: 20px 28px;
-  overflow-y: auto; /* Active le scroll si nécessaire */
-  height: 100%; /* Occupe l'espace restant */
+  overflow-y: auto;
+  /* Active le scroll si nécessaire */
+  height: 100%;
+  /* Occupe l'espace restant */
 }
 
 /* Custom Scrollbar pour un look plus propre */
@@ -113,7 +116,8 @@
 .interaction-item {
   display: flex;
   gap: 16px;
-  flex-shrink: 0; /* Empêche l'écrasement des items */
+  flex-shrink: 0;
+  /* Empêche l'écrasement des items */
 }
 
 .interaction-icon {
@@ -343,7 +347,7 @@
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
   }
-  
+
   .dashboard-card:nth-child(1),
   .dashboard-card:nth-child(2),
   .dashboard-card:nth-child(3),
@@ -357,8 +361,8 @@
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
-  
-  .stats-grid {
+
+  .dashboard-stats-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -39,7 +39,7 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard">
-      <div className="stats-grid">
+      <div className="dashboard-stats-grid">
         <div className="stat-card stat-glass-card">
           <div className="stat-icon-wrapper">
             <Users size={24} className="stat-icon" />
