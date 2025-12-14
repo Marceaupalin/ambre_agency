@@ -2,12 +2,15 @@
 .navbar {
     position: fixed;
     top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    /* transform: translateX(-50%); Removed to prevent fixed position issues */
     width: 90%;
     max-width: var(--max-width);
     padding: 1rem 2rem;
-    z-index: 1000;
+    z-index: 10001;
+    /* Ensure above global noise overlay (9999) */
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
     /* Premium Glass Effect */
