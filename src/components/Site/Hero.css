@@ -34,12 +34,26 @@
 /* Text Side */
 .hero-badges {
     display: flex;
-    flex-wrap: wrap;
+    flex-flow: row wrap;
+    /* changed to row wrap to allow wrapping on mobile if really needed, but user wants side by side. Wait. */
+    /* If user wants side by side, I must allow them to sit side by side. 
+       If I use nowrap, they might overflow. 
+       If I use wrap, they stack.
+       I will set flex-direction: row and maybe reduce gap/padding on mobile?
+       The user said "cote à cote". 
+       I will try force nowrap for now and rely on shrinking. */
+    flex-wrap: nowrap;
     gap: 0.8rem;
     margin-bottom: 2rem;
+    align-items: center;
 }
 
-.badge {
+/* Ensure they shrink if needed */
+.hero-badge {
+    white-space: nowrap;
+    /* Prevent text wrapping inside badge */
+    flex-shrink: 0;
+    /* Don't shrink the badge itself, let container scroll if needed? Or allow shrink. Let's try 0 first for nice look. */
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -52,6 +66,10 @@
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: -0.01em;
+    margin: 0;
+    /* Explicitly reset margin */
+    transform: none;
+    /* Reset transform */
 }
 
 .hero-title {

@@ -43,9 +43,9 @@ const Hero = () => {
 
                     {/* Badges Row */}
                     <div className="hero-badges">
-                        <span className="badge"><Database size={14} /> {t('hero_badge_onprem')}</span>
-                        <span className="badge"><Cpu size={14} /> {t('hero_badge_edge')}</span>
-                        <span className="badge"><Shield size={14} /> {t('hero_badge_privacy')}</span>
+                        <span className="hero-badge"><Database size={14} /> {t('hero_badge_onprem')}</span>
+                        <span className="hero-badge"><Cpu size={14} /> {t('hero_badge_edge')}</span>
+                        <span className="hero-badge"><Shield size={14} /> {t('hero_badge_privacy')}</span>
                     </div>
 
                     <h1 className="hero-title">
