@@ -360,7 +360,7 @@ const Users = () => {
                               {format(new Date(interaction.date), 'dd MMM yyyy à HH:mm', { locale: fr })}
                             </span>
                           </div>
-                          <p>{interaction.note}</p>
+                          <p style={{ whiteSpace: 'pre-wrap' }}>{interaction.note}</p>
                         </div>
                       </div>
                     ))

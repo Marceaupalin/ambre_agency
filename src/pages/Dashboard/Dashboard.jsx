@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useData } from '../../contexts/DataContext';
 import { Users, FolderKanban, Megaphone, TrendingUp, Calendar, CheckCircle } from 'lucide-react';
 import { format } from 'date-fns';
@@ -7,7 +8,18 @@ import '../../styles/cards.css';
 import './Dashboard.css';
 
 const Dashboard = () => {
-  const { users, projects, offers } = useData();
+  const { users, projects, offers, updateUser } = useData();
+
+  // Temporary Migration: Fix 'lead' status to 'contact'
+  useEffect(() => {
+    const leads = users.filter(u => u.status === 'lead');
+    if (leads.length > 0) {
+      console.log(`Migrating ${leads.length} leads to contacts...`);
+      leads.forEach(user => {
+        updateUser(user.id, { status: 'contact' });
+      });
+    }
+  }, [users, updateUser]);
 
   const stats = {
     totalContacts: users.length,
@@ -109,7 +121,7 @@ const Dashboard = () => {
                       <strong>{interaction.user.name}</strong>
                       <span className="interaction-company">{interaction.user.company}</span>
                     </div>
-                    <p className="interaction-note">{interaction.note}</p>
+                    <p className="interaction-note" style={{ whiteSpace: 'pre-wrap' }}>{interaction.note}</p>
                     <span className="interaction-date">
                       {format(new Date(interaction.date), 'dd MMM yyyy à HH:mm', { locale: fr })}
                     </span>

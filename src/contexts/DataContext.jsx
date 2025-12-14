@@ -202,7 +202,7 @@ export const DataProvider = ({ children }) => {
     const newUser = {
       ...user,
       createdAt: new Date().toISOString(),
-      interactions: [],
+      interactions: user.interactions || [],
       attachments: []
     };
     const docRef = await addDoc(collection(db, 'users'), newUser);

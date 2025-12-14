@@ -6,9 +6,12 @@ import '../../components/Site/Contact.css'
 import './ContactPage.css'
 import CalendlyWidget from '../../components/Site/CalendlyWidget'
 import { useLanguage } from '../../context/LanguageContext'
+import { useData } from '../../contexts/DataContext'
 
 const ContactPage = () => {
     const { t } = useLanguage()
+    const { addUser } = useData()
+
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
@@ -18,6 +21,7 @@ const ContactPage = () => {
         firstname: '',
         lastname: '',
         email: '',
+        company: '',
         subject: '',
         message: '',
         attachment: null
@@ -36,13 +40,37 @@ const ContactPage = () => {
         }
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
-        // Simulate sending
-        const payload = new FormData()
-        Object.keys(formData).forEach(key => payload.append(key, formData[key]))
-        console.log("Contact Form Submitted:", Object.fromEntries(payload))
-        alert("Message envoyé ! (Simulation)")
+        try {
+            await addUser({
+                name: `${formData.firstname} ${formData.lastname}`,
+                email: formData.email,
+                company: 'N/A',
+                phone: '',
+                status: 'contact',
+                source: 'website_form',
+                interactions: [
+                    {
+                        type: 'form',
+                        date: new Date().toISOString(),
+                        note: `Sujet: ${formData.subject}\nMessage: ${formData.message}`
+                    }
+                ]
+            })
+            alert(t('contact_form_success') || "Message envoyé avec succès !")
+            setFormData({
+                firstname: '',
+                lastname: '',
+                email: '',
+                subject: '',
+                message: '',
+                attachment: null
+            })
+        } catch (error) {
+            console.error("Error submitting form:", error)
+            alert("Erreur lors de l'envoi.")
+        }
     }
 
     return (

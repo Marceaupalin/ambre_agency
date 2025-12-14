@@ -5,10 +5,12 @@ import { Clock, ArrowRight, Tag, ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './News.css'
 import { useTilt } from '../../hooks/useTilt'
-import { articles } from '../../data/articles'
+import { useData } from '../../contexts/DataContext'
+// import { articles } from '../../data/articles' // Removed
 import { useLanguage } from '../../context/LanguageContext'
 
 const NewsCard = ({ article, className, delay }) => {
+    // ... same NewsCard code ...
     const tiltRef = useTilt({ max: 3, perspective: 2000, scale: 1.01 })
     const { t } = useLanguage()
 
@@ -19,19 +21,19 @@ const NewsCard = ({ article, className, delay }) => {
         >
             <div className="shimmer-layer"></div>
             <Link to={`/news/${article.id}`} className="news-image-wrapper">
-                <img src={article.image} alt={article.title} className="news-image" />
+                <img src={article.image || 'https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&w=800&q=80'} alt={article.title} className="news-image" />
                 <div className="news-tag">
                     <Tag size={12} style={{ marginRight: '4px' }} />
-                    {article.tag}
+                    {article.category || 'News'}
                 </div>
             </Link>
             <div className="news-content">
                 <div className="news-meta">
                     <Clock size={14} />
-                    <span>{article.date}</span>
+                    <span>{article.publishDate ? new Date(article.publishDate).toLocaleDateString() : article.date}</span>
                 </div>
                 <Link to={`/news/${article.id}`}><h3>{article.title}</h3></Link>
-                <p>{article.excerpt}</p>
+                <p>{article.excerpt || article.description}</p>
                 <Link to={`/news/${article.id}`} className="read-more">
                     {t('verticals_link')} <ArrowRight size={16} />
                 </Link>
@@ -40,11 +42,12 @@ const NewsCard = ({ article, className, delay }) => {
     )
 }
 
-import { jobs } from '../../data/jobs'
+// import { jobs } from '../../data/jobs' // Removed
 
 // ... imports
 
 const JobCard = ({ job }) => {
+    // ... same JobCard code ...
     const { t } = useLanguage()
     return (
         <div className="job-card liquid-glass reveal-on-scroll">
@@ -53,13 +56,13 @@ const JobCard = ({ job }) => {
                 <div className="job-main-info">
                     <h3>{job.title}</h3>
                     <div className="job-tags">
-                        <span className="job-tag type">{job.type}</span>
+                        <span className="job-tag type">{job.type === 'internship' ? 'Stage' : 'CDI'}</span>
                         <span className="job-tag location">{job.location}</span>
                     </div>
                 </div>
                 <div className="job-date">
                     <Clock size={14} />
-                    <span>{job.postedAt}</span>
+                    <span>{job.publishDate ? new Date(job.publishDate).toLocaleDateString() : job.postedAt}</span>
                 </div>
             </div>
 
@@ -67,9 +70,11 @@ const JobCard = ({ job }) => {
 
             <div className="job-footer">
                 <div className="job-skills">
-                    {job.skills.map((skill, i) => (
-                        <span key={i} className="skill-badge">{skill}</span>
-                    ))}
+                    {/* Handle both string arrays from static and newline-split strings from CMS */}
+                    {Array.isArray(job.requirements)
+                        ? job.requirements.slice(0, 4).map((skill, i) => <span key={i} className="skill-badge">{skill}</span>)
+                        : (job.requirements ? job.requirements.split('\n').slice(0, 4).map((skill, i) => <span key={i} className="skill-badge">{skill}</span>) : null)
+                    }
                 </div>
                 <Link to={`/careers/${job.id}`} className="btn btn-secondary btn-sm">
                     {t('job_view_offer')} <ArrowRight size={16} />
@@ -81,11 +86,25 @@ const JobCard = ({ job }) => {
 
 function News() {
     const { t } = useLanguage()
+    const { offers } = useData()
+
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
 
-    // jobs used to be defined here, now imported
+    // Derived state from Firestore data
+    const sortedOffers = [...offers].sort((a, b) => new Date(b.publishDate || 0) - new Date(a.publishDate || 0));
+
+    // Filter Articles
+    const articles = sortedOffers.filter(o => o.type === 'article' && o.status === 'published').map(a => ({
+        ...a,
+        tag: a.category,
+        date: a.publishDate ? new Date(a.publishDate).toLocaleDateString() : ''
+    }));
+
+    // Filter Jobs
+    const jobs = sortedOffers.filter(o => (o.type === 'job' || o.type === 'internship') && o.status === 'published');
+
 
 
     // Helper to determine bento class
