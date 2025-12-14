@@ -76,8 +76,8 @@ const JobCard = ({ job }) => {
                         : (job.requirements ? job.requirements.split('\n').slice(0, 4).map((skill, i) => <span key={i} className="skill-badge">{skill}</span>) : null)
                     }
                 </div>
-                <Link to={`/careers/${job.id}`} className="btn btn-secondary btn-sm">
-                    {t('job_view_offer')} <ArrowRight size={16} />
+                <Link to="/contact" className="btn btn-secondary btn-sm">
+                    {t('job_contact') || 'Nous contacter'} <ArrowRight size={16} />
                 </Link>
             </div>
         </div>
@@ -174,7 +174,7 @@ function News() {
                 </div>
 
                 {/* --- Section Offres --- */}
-                <div className="container section-spacer" id="carrieres">
+                <div className="container section-spacer" id="carrieres" style={{ marginTop: '8rem' }}>
                     <div className="careers-header align-center text-center reveal-on-scroll">
                         <h2 className="section-title">{t('careers_section_title')}</h2>
                         <p className="section-subtitle">{t('careers_section_subtitle')}</p>

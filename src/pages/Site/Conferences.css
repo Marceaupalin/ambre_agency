@@ -5,6 +5,11 @@
     /* Salmon hint */
 }
 
+.conferences-page .section-spacer {
+    margin-top: 8rem;
+    margin-bottom: 8rem;
+}
+
 .conferences-hero {
     text-align: center;
     margin-bottom: 4rem;

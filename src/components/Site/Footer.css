@@ -5,9 +5,13 @@
     /* Rounded top */
     position: relative;
     overflow: hidden;
-    background: var(--oxford-blue);
-    /* Restore Blue */
-    color: white;
+    background: rgba(255, 255, 255, 0.25);
+    /* Glassmorphism light */
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--oxford-blue);
+    /* Dark text */
 }
 
 .footer-content {
@@ -22,10 +26,11 @@
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.4);
-    /* Muted white */
+    color: var(--oxford-blue);
+    /* Dark text */
     margin-bottom: 1rem;
     font-weight: 700;
+    opacity: 0.8;
 }
 
 /* Brand Col */
@@ -37,23 +42,20 @@
 
 .footer-logo {
     height: 60px;
-    /* Increased size */
     width: auto;
     margin-bottom: 0.8rem;
-    filter: brightness(0) invert(1);
-    opacity: 0.9;
-    /* Slight transparency to blend better */
-    /* Force White Logo */
+    /* Removed filter invert to keep original logo colors (presumed dark/colored) */
+    opacity: 1;
 }
 
 .footer .shimmer-layer {
     opacity: 0.1;
-    /* Attenuate the shimmer effect significantly */
 }
 
 .footer-desc {
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--color-text-secondary);
+    /* Muted dark text */
     line-height: 1.5;
     max-width: 300px;
 }
@@ -69,12 +71,12 @@
 }
 
 .footer-links a {
-    color: white;
+    color: var(--oxford-blue);
     text-decoration: none;
     font-weight: 500;
     font-size: 0.9rem;
     transition: color 0.2s ease;
-    opacity: 0.8;
+    opacity: 0.7;
 }
 
 .footer-links a:hover {
@@ -88,9 +90,10 @@
     align-items: center;
     gap: 0.6rem;
     margin-bottom: 0.5rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--oxford-blue);
     font-size: 0.85rem;
     font-weight: 500;
+    opacity: 0.9;
 }
 
 .contact-item a {
@@ -111,26 +114,29 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
+    background: rgba(255, 255, 255, 0.5);
+    /* Lighter bg for icons */
+    color: var(--oxford-blue);
     transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 .social-icon:hover {
-    background: white;
-    color: var(--oxford-blue);
+    background: var(--oxford-blue);
+    color: white;
     transform: translateY(-2px);
 }
 
 /* Bottom Legal */
 .footer-legal {
     padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(5, 34, 61, 0.1);
+    /* Darker border */
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--color-text-secondary);
 }
 
 .legal-links {
@@ -145,7 +151,7 @@
 }
 
 .legal-links a:hover {
-    color: white;
+    color: var(--oxford-blue);
 }
 
 /* Responsive */

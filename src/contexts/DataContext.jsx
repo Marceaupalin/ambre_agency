@@ -126,7 +126,26 @@ const initialOffers = [
     expiryDate: null,
     author: 'Équipe Horama',
     category: 'Blog',
-    content: 'Contenu de l\'article en cours de rédaction...',
+    content: `
+      <h2>Transformation Industrielle et Intelligence Artificielle</h2>
+      <p>L'industrie 4.0 marque un tournant décisif dans la manière dont nous concevons la production et la logistique. Au cœur de cette révolution : l'Intelligence Artificielle.</p>
+      
+      <h3>Vers une Maintenance Prédictive</h3>
+      <p>L'une des applications les plus immédiates et rentables est la maintenance prédictive. En analysant les vibrations, températures et sons de vos machines, nos algorithmes peuvent prédire une panne avant qu'elle ne survienne.</p>
+      <ul>
+        <li>Réduction des temps d'arrêt non planifiés de 30%</li>
+        <li>Augmentation de la durée de vie des équipements</li>
+        <li>Optimisation des stocks de pièces de rechange</li>
+      </ul>
+
+      <h3>Optimisation de la Chaîne de Production</h3>
+      <p>Au-delà de la maintenance, l'IA permet d'optimiser les flux en temps réel. La vision par ordinateur contrôle la qualité à chaque étape, rejetant les pièces défectueuses instantanément et ajustant les paramètres de production pour corriger la dérive.</p>
+      
+      <blockquote>"L'IA n'est pas une option pour l'industrie de demain, c'est une nécessité de compétitivité." - CEO Horama</blockquote>
+
+      <h3>Conclusion</h3>
+      <p>Intégrer ces technologies demande une expertise pointue mais offre un ROI mesurable en moins de 12 mois. Chez Horama, nous accompagnons cette transition.</p>
+    `,
     applications: 0
   },
   {
