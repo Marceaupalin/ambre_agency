@@ -13,6 +13,11 @@
     margin-right: auto;
 }
 
+.section-spacer {
+    margin-top: 8rem;
+    margin-bottom: 8rem;
+}
+
 .expertise-tags {
     display: flex;
     justify-content: center;
