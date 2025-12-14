@@ -13,9 +13,10 @@
     margin-right: auto;
 }
 
-.section-spacer {
-    margin-top: 8rem;
-    margin-bottom: 8rem;
+.expertise-page .section-spacer {
+    /* Using padding to prevent margin collapse - Scoped to page */
+    padding-top: 8rem;
+    padding-bottom: 2rem;
 }
 
 .expertise-tags {
